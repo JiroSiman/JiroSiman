@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WOAHWERS - Login</title>
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+<style>
+* {
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:"Inter", "Poppins", sans-serif;
+}
+
+:root {
+    --primary-white: #ffffff;
+    --primary-red: #ff4d4d;
+    --light-red: #ff6b6b;
+    --dark-gray: #2d3748;
+    --medium-gray: #4a5568;
+    --light-gray: #e2e8f0;
+    --bg-gray: #f7fafc;
+    --glass-white: rgba(255, 255, 255, 0.95);
+    --glass-border: rgba(255, 255, 255, 0.3);
+}
+
+body {
+    height: 100vh;
+    width: 100vw;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: var(--bg-gray);
+    overflow: hidden;
+    position: relative;
+}
+
+#loading-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: black;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    transition: opacity 1s ease;
+}
+
+#loading-screen.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+#loading-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+#bg-video{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -2;
+    opacity: 0.9;
+}
+
+.video-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(255, 255, 255, 0.85);
+    z-index: -1;
+}
+
+.floating-elements {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    pointer-events: none;
+}
+
+.float-element {
+    position: absolute;
+    border-radius: 50%;
+    background: var(--primary-red);
+    opacity: 0.1;
+    animation: float 8s ease-in-out infinite;
+}
+
+.float-1 {
+    width: 80px;
+    height: 80px;
+    top: 15%;
+    left: 8%;
+    animation-delay: 0s;
+}
+
+.float-2 {
+    width: 60px;
+    height: 60px;
+    top: 65%;
+    right: 12%;
+    animation-delay: 2s;
+}
+
+.float-3 {
+    width: 40px;
+    height: 40px;
+    bottom: 25%;
+    left: 15%;
+    animation-delay: 4s;
+}
+
+@keyframes float {
+    0%, 100% {
+        transform: translateY(0px) translateX(0px);
+    }
+    50% {
+        transform: translateY(-15px) translateX(8px);
+    }
+}
+
+.container {
+    width: 380px;
+    padding: 40px 35px;
+    border-radius: 25px;
+    background: var(--glass-white);
+    backdrop-filter: blur(25px) saturate(180%);
+    border: 1px solid var(--glass-border);
+    box-shadow:
+        0 20px 40px rgba(0, 0, 0, 0.08),
+        inset 0 1px 0 rgba(255, 255, 255, 0.8);
+    text-align: center;
+    position: relative;
+    z-index: 2;
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    animation: gentleFloat 4s ease-in-out infinite;
+}
+
+@keyframes gentleFloat {
+    0%, 100% { transform: translateY(0px) scale(1); }
+    50% { transform: translateY(-8px) scale(1.005); }
+}
+
+.container:hover {
+    transform: translateY(-5px) scale(1.02);
+    box-shadow:
+        0 30px 50px rgba(255, 77, 77, 0.12),
+        0 0 30px rgba(255, 77, 77, 0.08);
+}
+
+.wrapper {
+    position: relative;
+    border-radius: 20px;
+    padding: 35px 30px;
+    background: linear-gradient(145deg, rgba(255,255,255,0.95), rgba(255,255,255,0.85));
+    border: 1px solid rgba(255,255,255,0.4);
+    color: var(--dark-gray);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.6),
+        0 8px 25px rgba(255, 77, 77, 0.08);
+    text-align: center;
+    transition: all 0.4s ease;
+    overflow: hidden;
+}
+
+.wrapper::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 77, 77, 0.04), transparent);
+    transition: left 0.6s ease;
+}
+
+.wrapper:hover::before {
+    left: 100%;
+}
+
+.wrapper:hover {
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.8),
+        0 12px 35px rgba(255, 77, 77, 0.15);
+}
+
+.header {
+    margin-bottom: 30px;
+    position: relative;
+}
+
+.logo {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--dark-gray);
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+}
+
+.logo-dot {
+    width: 6px;
+    height: 6px;
+    background: var(--primary-red);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    50% {
+        transform: scale(1.2);
+        opacity: 0.7;
+    }
+}
+
+h2 {
+    font-size: 1.8rem;
+    margin-bottom: 8px;
+    color: var(--dark-gray);
+    font-weight: 700;
+    letter-spacing: -0.5px;
+}
+
+.subtitle {
+    color: var(--medium-gray);
+    font-size: 0.9rem;
+    margin-bottom: 25px;
+}
+
+.form-group {
+    margin-bottom: 20px;
+    position: relative;
+}
+
+input {
+    width: 100%;
+    padding: 14px 18px;
+    margin: 6px 0;
+    border: 2px solid var(--light-gray);
+    border-radius: 12px;
+    background: var(--primary-white);
+    color: var(--dark-gray);
+    font-size: 0.95rem;
+    outline: none;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+input::placeholder {
+    color: var(--medium-gray);
+    font-weight: 400;
+}
+
+input:focus {
+    background: var(--primary-white);
+    border-color: var(--primary-red);
+    box-shadow: 0 4px 15px rgba(255, 77, 77, 0.15);
+    transform: translateY(-1px);
+}
+
+.input-icon {
+    position: absolute;
+    right: 18px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--medium-gray);
+    transition: color 0.3s ease;
+    font-size: 0.9rem;
+}
+
+input:focus + .input-icon {
+    color: var(--primary-red);
+}
+
+
+button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 8px;
+    border: none;
+    border-radius: 12px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    background: linear-gradient(135deg, var(--primary-red), var(--light-red));
+    color: white;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: 0 4px 12px rgba(255, 77, 77, 0.25);
+    position: relative;
+    overflow: hidden;
+}
+
+button::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s ease;
+}
+
+button:hover::before {
+    left: 100%;
+}
+
+button:hover {
+    transform: translateY(-2px);
+    background: linear-gradient(135deg, var(--light-red), var(--primary-red));
+    box-shadow: 0 6px 20px rgba(255, 77, 77, 0.35);
+}
+
+button:active {
+    transform: translateY(-1px);
+}
+
+
+.footer {
+    margin-top: 25px;
+    font-size: 0.85rem;
+    color: var(--medium-gray);
+}
+
+a {
+    color: var(--primary-red);
+    text-decoration: none;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+a::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 1.5px;
+    background: var(--primary-red);
+    transition: width 0.3s ease;
+}
+
+a:hover::after {
+    width: 100%;
+}
+
+a:hover {
+    color: var(--light-red);
+}
+
+
+#message {
+    margin-top: 15px;
+    font-weight: 600;
+    font-size: 0.85rem;
+    padding: 10px 16px;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+}
+
+.success {
+    color: #059669;
+    background: rgba(5, 150, 105, 0.1);
+    border: 1px solid rgba(5, 150, 105, 0.2);
+    animation: slideIn 0.5s ease;
+}
+
+.error {
+    color: var(--primary-red);
+    background: rgba(255, 77, 77, 0.1);
+    border: 1px solid rgba(255, 77, 77, 0.2);
+    animation: slideIn 0.5s ease;
+}
+
+@keyframes slideIn {
+    from {
+        opacity: 0;
+        transform: translateY(-8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.loading {
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    border-top-color: white;
+    animation: spin 1s ease-in-out infinite;
+    margin-right: 8px;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+@media (max-width: 480px) {
+    .container {
+        width: 90%;
+        max-width: 340px;
+        padding: 30px 25px;
+        margin: 15px;
+    }
+
+    .wrapper {
+        padding: 30px 25px;
+    }
+
+    h2 {
+        font-size: 1.6rem;
+    }
+
+    input {
+        padding: 12px 16px;
+    }
+
+    .logo {
+        font-size: 1.4rem;
+    }
+}
+
+.particle {
+    position: absolute;
+    width: 4px;
+    height: 4px;
+    background: var(--primary-red);
+    border-radius: 50%;
+    pointer-events: none;
+    opacity: 0;
+}
+</style>
+</head>
+<body>
+
+<div id="loading-screen">
+    <video id="loading-video" autoplay muted playsinline>
+        <source src="1112.mp4" type="video/mp4">
+    </video>
+</div>
+
+<video autoplay muted loop id="bg-video">
+    <source src="https://dl.dropboxusercontent.com/scl/fi/wodar6utnf8crfmjojauj/bsu.mp4?rlkey=y9ic0i1lfqcrt2y1biwcap4bk&st=kllkgv1j&raw=1" type="video/mp4">
+    Your browser does not support the video tag.
+</video>
+
+<div class="video-overlay"></div>
+<div class="floating-elements">
+    <div class="float-element float-1"></div>
+    <div class="float-element float-2"></div>
+    <div class="float-element float-3"></div>
+</div>
+
+<div class="container" data-aos="zoom-in" data-aos-duration="800" id="login-container">
+    <div class="wrapper" id="formWrapper">
+        <div class="header">
+            <div class="logo">
+                WOAHWERS
+                <div class="logo-dot"></div>
+            </div>
+            <h2 id="formTitle">Register</h2>
+            <p class="subtitle" id="formSubtitle">Join our creative community</p>
+        </div>
+
+        <div class="form-group">
+            <input type="text" id="username" placeholder="Enter your username">
+            <span class="input-icon">👤</span>
+        </div>
+
+        <div class="form-group">
+            <input type="password" id="password" placeholder="Enter your password">
+            <span class="input-icon">🔒</span>
+        </div>
+
+        <button type="button" id="submitBtn">
+            <span id="btnText">Register</span>
+        </button>
+
+        <div class="footer">
+            <p id="toggleText">Already have an account? <a id="toggleLink">Login</a></p>
+        </div>
+
+        <div id="message"></div>
+    </div>
+</div>
+
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script>
+    AOS.init({
+        duration: 800,
+        once: true
+    });
+
+    let isRegister = true;
+    
+    if (!localStorage.getItem('users')) {
+        localStorage.setItem('users', JSON.stringify([]));
+    }
+    
+    const formTitle = document.getElementById("formTitle");
+    const formSubtitle = document.getElementById("formSubtitle");
+    const toggleLink = document.getElementById("toggleLink");
+    const submitBtn = document.getElementById("submitBtn");
+    const btnText = document.getElementById("btnText");
+    const message = document.getElementById("message");
+    const usernameInput = document.getElementById("username");
+    const passwordInput = document.getElementById("password");
+    const loginContainer = document.getElementById("login-container");
+
+    loginContainer.style.display = "none";
+
+    toggleLink.addEventListener("click", () => {
+        isRegister = !isRegister;
+        updateFormMode();
+    });
+
+    function updateFormMode() {
+        if(isRegister){
+            formTitle.textContent = "Register";
+            btnText.textContent = "Register";
+            formSubtitle.textContent = "Join our creative community";
+            toggleLink.textContent = "Login";
+            toggleLink.parentElement.firstChild.textContent = "Already have an account? ";
+            usernameInput.placeholder = "Create your username";
+            passwordInput.placeholder = "Create a password";
+        } else {
+            formTitle.textContent = "Login";
+            btnText.textContent = "Login";
+            formSubtitle.textContent = "Welcome back to WOAHWERS";
+            toggleLink.textContent = "Register";
+            toggleLink.parentElement.firstChild.textContent = "Don't have an account? ";
+            usernameInput.placeholder = "Enter your username";
+            passwordInput.placeholder = "Enter your password";
+        }
+
+        message.textContent = "";
+        message.className = "";
+
+        document.querySelector('.header').style.opacity = '0';
+        setTimeout(() => {
+            document.querySelector('.header').style.opacity = '1';
+        }, 300);
+    }
+
+    function handleLoginOrRegister() {
+        const username = usernameInput.value.trim();
+        const password = passwordInput.value.trim();
+
+        if(username === "" || password === ""){
+            showMessage("Please fill in all fields!", "error");
+            return;
+        }
+
+        const originalText = btnText.textContent;
+        btnText.innerHTML = '<div class="loading"></div> Processing...';
+        submitBtn.disabled = true;
+
+        setTimeout(() => {
+            if(isRegister){
+                const users = JSON.parse(localStorage.getItem('users'));
+                
+                if (users.some(user => user.username === username)) {
+                    showMessage("Username already exists!", "error");
+                    btnText.textContent = originalText;
+                    submitBtn.disabled = false;
+                    return;
+                }
+                
+                users.push({
+                    username: username,
+                    password: password,
+                    registeredAt: new Date().toISOString()
+                });
+                
+                localStorage.setItem('users', JSON.stringify(users));
+                showMessage("Registration Successful! Please login.", "success");
+
+                usernameInput.value = "";
+                passwordInput.value = "";
+
+                isRegister = false;
+                updateFormMode();
+            } else {
+                const users = JSON.parse(localStorage.getItem('users'));
+                
+                if (users.length === 0) {
+                    showMessage("No users registered yet. Please register first.", "error");
+                    btnText.textContent = originalText;
+                    submitBtn.disabled = false;
+                    return;
+                }
+                
+                const user = users.find(u => u.username === username && u.password === password);
+                
+                if(user){
+                    localStorage.setItem('isLoggedIn', 'true');
+                    localStorage.setItem('currentUser', username);
+                    
+                    showMessage("Login Successful! Redirecting...", "success");
+                    setTimeout(() => {
+                        window.location.href = "home.html#loggedIn=true&user=" + encodeURIComponent(username);
+                    }, 1500);
+                } else {
+                    showMessage("Incorrect username or password!", "error");
+                }
+            }
+
+            btnText.textContent = originalText;
+            submitBtn.disabled = false;
+        }, 1500);
+    }
+
+    function showMessage(text, type) {
+        message.textContent = text;
+        message.className = type;
+
+        if(type === "success") {
+            createParticles();
+        }
+    }
+
+    function createParticles() {
+        for(let i = 0; i < 12; i++) {
+            createParticle();
+        }
+    }
+
+    function createParticle() {
+        const particle = document.createElement('div');
+        particle.className = 'particle';
+        document.body.appendChild(particle);
+
+        const size = Math.random() * 4 + 2;
+        particle.style.width = `${size}px`;
+        particle.style.height = `${size}px`;
+
+        const containerRect = document.querySelector('.container').getBoundingClientRect();
+        const startX = containerRect.left + containerRect.width / 2;
+        const startY = containerRect.top + containerRect.height / 2;
+
+        particle.style.left = `${startX}px`;
+        particle.style.top = `${startY}px`;
+
+        const angle = Math.random() * Math.PI * 2;
+        const velocity = 1.5 + Math.random() * 1.5;
+        const vx = Math.cos(angle) * velocity;
+        const vy = Math.sin(angle) * velocity;
+
+        let opacity = 1;
+        let progress = 0;
+
+        function animate() {
+            progress += 0.02;
+            opacity = 1 - progress;
+
+            particle.style.opacity = opacity;
+            particle.style.transform = `translate(${vx * progress * 80}px, ${vy * progress * 80}px)`;
+
+            if(progress < 1) {
+                requestAnimationFrame(animate);
+            } else {
+                particle.remove();
+            }
+        }
+
+        requestAnimationFrame(animate);
+    }
+
+    submitBtn.addEventListener("click", handleLoginOrRegister);
+    usernameInput.addEventListener("keydown", e => { 
+        if(e.key === "Enter"){ 
+            e.preventDefault(); 
+            passwordInput.focus(); 
+        }
+    });
+    
+    passwordInput.addEventListener("keydown", e => { 
+        if(e.key === "Enter"){ 
+            e.preventDefault(); 
+            handleLoginOrRegister(); 
+        }
+    });
+
+    document.querySelectorAll('input').forEach(input => {
+        input.addEventListener('focus', function() { 
+            this.parentElement.style.transform = 'scale(1.02)'; 
+        });
+        input.addEventListener('blur', function() { 
+            this.parentElement.style.transform = 'scale(1)'; 
+        });
+    });
+
+    const loadingScreen = document.getElementById("loading-screen");
+    const loadingVideo = document.getElementById("loading-video");
+
+    function showLoginContainer() {
+        loadingScreen.classList.add("hidden");
+        setTimeout(() => {
+            loadingScreen.style.display = "none";
+            loginContainer.style.display = "flex"; 
+        }, 1000);
+    }
+
+    loadingVideo.addEventListener("ended", showLoginContainer);
+    loadingVideo.addEventListener("error", showLoginContainer);
+    
+    setTimeout(showLoginContainer, 5000);
+</script>
+
+</body>
+</html>
